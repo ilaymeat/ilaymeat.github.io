@@ -1,106 +1,112 @@
 ---
 name: haim-benisty-method
-description: The full "edit video with Claude" method from Haim Benisty's guide (עריכת וידאו בקלוד - המדריך המלא, YouTube @haim.benisty). Use before planning ANY video, to choose the video type, build the brief (type, message, goal, audience, magic phrases, voice/music), show a script for approval before rendering, and save lessons back into the skills. Triggers: עריכה נכונה, שיטת עריכה, איך עורכים, איך לערוך נכון, מילות קסם, ביטויי קסם, תסריט לאישור, edit properly, editing method, magic words, video brief.
+description: The full method for editing video with Claude, from Haim Benisty's guide "עריכת וידאו בקלוד - המדריך המלא" (the five video types, the prompt structure, the eight magic phrases, the three tips), plus Bar's learning log of what worked and what did not. Use for any new video or edit, and when asked how to edit properly — עריכה נכונה, איך עורכים, שיטת עריכה, מושן גרפיקס, סרטון קולנועי, מוקאפ, אווטאר, edit properly, make a video.
 ---
 
-# Haim Benisty's method: editing video with Claude
+# Editing video with Claude — the method
 
-Source: "עריכת וידאו בקלוד - המדריך המלא" by Haim Benisty (YouTube, https://youtu.be/E6fTSxKvwWw, 17:35).
-Learned from the full Hebrew auto-transcript. The visual parts of the video (the example clips themselves) were not watched, so anything here about how a result looks comes from what he says, not from his screen.
+Source: the YouTube guide by Haim Benisty (@haim.benisty), "עריכת וידאו בקלוד - המדריך המלא" (youtu.be/E6fTSxKvwWw). Bar pasted its transcript on 2026-11-26. The learning log at the end holds Bar's own feedback, and it wins over everything above it.
 
-His core idea: Claude Code can edit at studio level when it gets (1) an organised project folder with the brand assets, (2) a clear brief built in a fixed order, (3) a few "magic phrases" that steer the style, and (4) a script-approval step before any long render. Then every good or bad result is written back into a skill, so the editor learns the person's taste over time.
+## 1. A tidy working folder (three nested folders, as in the guide)
+1. On the desktop, a folder named **`Claude`**.
+2. Inside it, a folder named **`פרויקטים`** (projects), which holds every project.
+3. Inside that, a folder with the project's name. The guide's example is **`עריכת וידאו`** (video editing).
 
-This skill is the planning layer. The actual building is done with `ilay-video-editor` (B-roll reels, studio), `video-codes` (recipes for each look) and the studio skills (`talking-head`, `faceless-reel`).
+Open a new chat in Claude Code and choose that project folder, so Claude takes everything it needs from it.
 
-## 1. Setup (what he uses)
+What goes in it, in the guide's words: the brand colours, the logo, the images to use, the music saved along the way, and the design language. The 3D device model kit for mockups goes there too (tip 3).
 
-- Claude desktop app, working in **Claude Code** (not regular chat), on a strong model (he says "5.5 and up").
-- One folder per project: `Claude/פרויקטים/עריכת וידאו`. Open a new Claude Code chat inside that folder, so Claude takes everything it needs from it.
-- Put the brand kit in the folder: logo, brand colours, design language, photos to use, music saved over time. "Everything about video editing stays organised in this folder."
-  - In this repo the equivalent is: `look-ilay-meat.md` + `fonts/` in `ilay-video-editor`, the root images, and `edits/<name>/` per video.
-- Optional paid add-ons (ask Bar before using, they cost money): **Magnific** or **Higgsfield**, connected to Claude, to generate cinematic AI video clips and professional voice-over that Claude inserts into the edit. He says this is what gives videos "depth" instead of only typography and flat elements.
-- Optional: realistic 3D device models (phones, tablets, laptops with reflections and lighting) for app/site mockups. He offers his kit on his Skool site; put it in the project folder. Do not download or use it without Bar's approval.
+Bar's addition, not from the guide: earlier videos and raw footage for the project can sit there as well.
 
-## 2. The five video types
+Always read that folder first. Material the person put there wins over anything generic.
 
-Always decide the type first. Each type has a route in this repo.
+## 2. The five video types (decide first)
+1. **Motion graphics** — every element is written in code: kinetic text, shapes, cute animations. Build it in HyperFrames (studio) with GSAP. It is the strongest type for explainers and promos.
+2. **Camera video** — the person's own footage: cut it tight, then lay elements and effects over it that show what they are saying. Use the studio's talking-head flow.
+3. **Cinematic** — AI-generated film clips woven into the edit, like an advert. This needs an outside generator (Magnific or Higgsfield). Those are paid, so ask Bar for approval before connecting or using one.
+4. **Mockup** — a website or app shown inside realistic devices (phones, laptops), with light and reflections, for portfolios and clients. Build it in HyperFrames: a device frame with a screen recording or screenshots inside, and pseudo-3D tilt and parallax.
+5. **Avatar** — talking characters, realistic or animated. This needs an outside generator, which is paid, so it also needs approval.
 
-| Type (his name) | What it is | Route here |
-| --- | --- | --- |
-| מושן גרפיקס (motion graphics) | Text, shapes and animations written in code, frame by frame. No editing software. | HyperFrames in the studio + `video-codes` #5 |
-| וידאו ממצלמה (on-camera video) | The person films themself; Claude cuts it and dresses it with elements and effects that illustrate what is said. | `talking-head` in the studio |
-| קולנועי (cinematic) | An ad-style video built from a script, with AI-generated cinematic clips, voice-over and music. | needs Magnific/Higgsfield (paid, ask first); otherwise real footage + `video-codes` #1 |
-| מוקאפ (mockup) | A site or app shown inside realistic devices. | HyperFrames + device frames; Playwright screen captures of the site |
-| אווטאר / דמויות (avatar / characters) | Talking characters, realistic or animated, from an idea and a script. | needs an AI video tool (paid, ask first) |
+## 3. The prompt / brief structure (fill all six before building)
+1. **Type**: which of the five types.
+2. **Message**: what the video says.
+3. **Goal and audience**: what it is for, and who watches it, where and how (for example, a background loop at a buffet event, so no speech is needed and the visuals must be calm and readable).
+4. **Magic phrases**: pick the ones that fit (section 4).
+5. **Sound**: voiceover, music, both or neither.
+6. **Script first**: for a video built from scratch (motion graphics, cinematic, avatar), write a short script and storyboard and show it before the long build. Fixing the plan takes a minute; fixing an hour-long render takes an hour. For edits of existing footage, Bar prefers that work continues without stopping, so state the plan in one or two lines and build.
 
-For ILAY MEAT the usual types are on-camera (Ilay talking) and event B-roll reels; motion-graphics touches go on top.
+The guide's opening prompt, the simplest first video: "צור לי סרטון מושן גרפיקס שמראה לי מה אתה יודע לעשות. לך עד הסוף ואל תחסוך במאמץ." From there, improve the prompt and add the brand material to the project folder.
 
-## 3. The prompt structure (the brief), in this exact order
+## 4. The eight magic phrases (what each one means in practice)
+1. **Kinetic typography** — words fly in, scale, rotate and stack on the beat, one idea per screen. Use the studio effect `kinetic` and the cascade/slam patterns.
+2. **Technical drawing** — blueprint grids, construction lines and diagrams that draw themselves (SVG `stroke-dashoffset`). It is ideal for explainers.
+3. **3D elements** — pseudo-3D: layered parallax, perspective tilt (`rotateX`/`rotateY` with perspective), shadows and depth. It does not need real 3D.
+4. **Continuous camera movement (one shot)** — no hard jumps: one virtual camera glides through all the scenes (zoom-through, pans across one large canvas).
+5. **Cinematic finish** — film grain, a slightly rough background, cinematic light, vignette and a colour grade. The Color Grade recipe is in `video-codes`.
+6. **Match cut** — a transition that links two shots by shape, motion or position (a circle becomes a sun, a spin out becomes a spin in, a zoom in becomes a zoom out).
+7. **Beat-synced** — every cut and animation lands on the music's beat. The method is in `video-codes`, code 2.
+8. **"Go all the way, don't spare effort"** — use every tool, check frames, fix what the check finds, and do not stop at the first version that renders.
 
-1. **Video type.** "צור לי סרטון מושן גרפיקס" / "צור סרטון קולנועי" / "צור סרטון של וידאו עם מצלמה".
-2. **Message, goal and audience.** What the video says, what it is for, who watches it.
-   His example, word for word: "צור סרטון שמציג את בנייה של העיר ירושלים מאז ועד היום. המטרה של הסרטון היא לשמש כסרטון רקע באירוע של עיריית ירושלים והוא מיועד לקהל של אנשים שבאים ככה לצפות ורוצים להתרשם מהאווירה של הסרטון תוך כדי שהם אוכלים בבופה."
-3. **Magic phrases.** Pick a few from section 4 that fit the goal.
-4. **Voice-over and/or music**, if needed. Some videos need only music, some only voice-over.
-5. **Script for approval first.** "תראה לי קודם כל את התסריט, אני אאשר את הכל ואז אתחיל לבצע." He does not want Claude to disappear for an hour of rendering and then discover a problem that one minute of reviewing the plan would have solved.
+## 5. The three tips
+1. **Outside generators** (Magnific / Higgsfield) for cinematic clips and pro voiceover. They cost money, so ask first.
+2. **A video-editing skill that learns**: after every video, write what worked and what did not into the learning log below. Praise goes in as "keep doing this"; corrections go in as rules.
+3. **Device mockup models**: realistic devices for showing apps and websites. The 3D device model kit can be downloaded from schooliner.com, on the page for Haim Benisty's guide. Put it in the project folder.
 
-His simplest first prompt, word for word:
+## 6. Learning log — Bar's feedback (these rules win)
+- **Language**: every reply, report, note and on-screen explanation is in plain Hebrew only, with no English words in replies. Video titles may be English when that is the style.
+- **A small animation in every video**: a doodle, a kinetic title or a motion-graphics touch.
+- **Consistency**: what is on screen must match what is heard. Never show a photo with no person over someone's speech; show the speaker or the team. B-roll and photos go between the lines, over music.
+- **Burned-in text in the source** must match the moment (a "YO DECIDO" banner may appear only on the "yo decido" line).
+- **Captions**: plain white with a dark shadow, and no colour highlight unless asked. Make Hebrew, Spanish and bilingual versions when the speech is Spanish. In ILAY MEAT videos, one word stays gold with a red underline, following the brand's style.
+- **Music**: real, licensed tracks (Mixkit) beat synthesized ones. Music must be audible on a phone: measure the 300 Hz–8 kHz band, about 10–12 dB under the voice, full level between lines. Faster and more rhythmic is preferred for team and booth videos. Popular songs (Bad Bunny and so on) are added by Bar inside Instagram, so offer a version without sound.
+- **Effects Bar liked**: zoom punch, flash, whip pan, speed ramp, spin, light leak, beat pulse, glitch, colour split, hand-drawn intro, chapter word slams, before/after sweep.
+- **Effects that failed**: a tooth sparkle on a talking mouth (it looks odd when the head moves; use it only on a still, big smile); a light effect that outlives its object (end it when the object leaves the frame); transitions that reveal black edges (scale up while moving or rotating).
+- **Ends**: no "until next time" while the trip is still going. Keep end titles true to the moment.
+- **Always**: pull frames and look at them before sending; say plainly what was checked and what was not (audio is measured, not heard).
+- **Cost and outside actions**: ask before anything paid or public (outside generators, publishing). Everything else, just do it and report.
 
-> צור לי סרטון מושן גרפיקס שמראה לי מה אתה יודע לעשות. לך עד הסוף ואל תחסוך במאמץ.
+## 7. Bar's standard brief template
+When Bar sends this template with the brackets filled in, follow it exactly. If brackets are still empty, ask only for the missing ones.
 
-How Claude applies this: when a request is missing a part of the brief, fill it from what is known (ILAY MEAT: goal = a WhatsApp message to check a date; audience = people planning a home event, 10-40 or 50-200 guests) and state the assumption in the plan. Ask Bar only if the project or the desired result is missing.
+```
+צור לי סרטון [מושן גרפיקס / וידאו מהמצלמה שלי עם אלמנטים / קולנועי / מוקאפ].
+המסר: [מה הסרטון אומר במשפט אחד]
+המטרה: [מודעה בפייסבוק / רילס / סרטון הסבר / רקע לאירוע]
+הקהל: [מי צופה, ומה הוא מרגיש או צריך]
+פורמט: [9:16 לרילס ולמודעות / 16:9 ליוטיוב], אורך [15-30] שניות.
+סגנון: טיפוגרפיה קינטית, תנועת מצלמה רציפה, גימור קולנועי, מאץ' קאט בין שוטים, מסונכרן לביט.
+השתמש בלוגו, בצבעים ובתמונות שבתיקייה, ושמור על השפה העיצובית שלהם.
+אודיו: [מוזיקה בלבד / קריינות / שניהם].
+טקסט בעברית: יישור לימין, בלי אותיות הפוכות או חתוכות, ובדוק כל פריים.
+לפני שאתה מבצע, תראה לי תסריט: שוט אחרי שוט, מה מופיע על המסך, מה הטקסט ובאיזו שנייה. אני מאשר, ורק אז אתה מתחיל.
+לך עד הסוף ואל תחסוך במאמץ.
+בסוף, שמור לסקיל "עריכת וידאו" מה עבד בסרטון הזה.
+```
 
-## 4. The eight magic phrases (ביטויי קסם)
+What this template commits to:
+- **The script** is a table: shot number, seconds from–to, what is on screen, the exact on-screen text, the motion or effect, and the sound. Wait for Bar's approval, and only then build. This is the one case where stopping for approval is required.
+- **Hebrew text**: `dir="rtl"`, Latin words and numbers inside `<bdi dir="ltr">`, bundled fonts only. Before sending, check frames at every text change for reversed, cut or overflowing letters.
+- **At the end**: add what worked and what Bar corrected to the learning log (section 6).
 
-He says these can lift a video "פי 10". Use the Hebrew phrase in briefs and plans; the recipe column says how to build it here.
+## 8. More from the guide (added after reading the full transcript)
+Checked against the full YouTube auto-transcript, saved in `transcript-he.txt` next to this file (it has transcription errors). The example clips on screen were not watched, so nothing here describes how his results look.
 
-| # | Phrase (his wording) | What it means | How to build it |
-| --- | --- | --- | --- |
-| 1 | טיפוגרפיה קינטית | Text that enters the screen in a dynamic, cool way; gives depth to whoever reads along. | `video-codes` #5 (words slam in, scale 2 -> 1 in 0.2 s), and in B-roll reels the animated label in `render_overlays.js` |
-| 2 | שרטוט טכני | Grids, nets, blueprint lines that look like they draw themselves. Great for explainer videos. | `video-codes` #4 technique (stroke-dashoffset) with thin lines on a grid |
-| 3 | אלמנטים בתלת ממד | Not real 3D, a 3D-like simulation (perspective, depth, shadows). | CSS 3D transforms (perspective, rotateX/Y) in HyperFrames |
-| 4 | תנועת מצלמה רציפה | Shots do not cut sharply ("חדה ומגעילה"); the camera seems to move smoothly through all of them, a one-shot feel. | `video-codes` #6 |
-| 5 | גימור קולנועי | Slightly rough background, more cinematic lighting, a more professional result. | `video-codes` #1 (grade + vignette + light grain) |
-| 6 | מאצ' קאט | A smooth, beautiful transition between two different shots: camera pushing in and out, a rotating effect. | `video-codes` #7 |
-| 7 | מסונכרן לביט | Elements move in sync with the music; puts the viewer into the rhythm and energy. | `video-codes` #2 |
-| 8 | לך עד הסוף ואל תחסוך במאמץ | Makes Claude use the best of the model. | For us: do the full quality pass (look at frames, fix, re-check) and never ship a first draft. |
+**His brief example, word for word** (shows message, goal and audience in one breath):
+> צור סרטון שמציג את בנייה של העיר ירושלים מאז ועד היום. המטרה של הסרטון היא לשמש כסרטון רקע באירוע של עיריית ירושלים והוא מיועד לקהל של אנשים שבאים ככה לצפות ורוצים להתרשם מהאווירה של הסרטון תוך כדי שהם אוכלים בבופה.
 
-## 5. His three tips
+**His lines for teaching the skill, word for word:**
+- After a great video: "מעולה. שמור את מה שלמדנו מהסרטון הזה לסקיל שלנו."
+- After a weak one: give notes, then "תוודא שבסקיל כתובות ההערות האלה."
 
-1. **Connect an AI generation tool** (Magnific or Higgsfield) for cinematic clips and professional, fluent voice-over. Costs a few tens of shekels a month: Bar must approve before any paid use.
-2. **Build an editing skill from day one and keep teaching it.** When a video comes out great: "מעולה. שמור את מה שלמדנו מהסרטון הזה לסקיל שלנו." When it comes out bad: give notes and "תוודא שבסקיל כתובות ההערות האלה." The skill is a set of instructions that grows over time, so Claude learns the person's style and saves time later.
-   - How Claude applies this here: after every edit Bar praises or corrects, add a short dated line to the "Lessons learned" section of `ilay-video-editor/SKILL.md` (or to `look-ilay-meat.md` if it is about the look), and say so in the report.
-3. **For site/app videos use realistic 3D device models** so the mockup looks real (reflections, lighting).
+**The Hebrew names of the magic phrases, as he says them** (use these exact words in briefs): טיפוגרפיה קינטית, שרטוט טכני, אלמנטים בתלת ממד, תנועת מצלמה רציפה, גימור קולנועי, מאץ' קאט, מסונכרן לביט, לך עד הסוף ואל תחסוך במאמץ. He says they can lift a video "פי 10". Recipes for one-shot camera, match cut and 3D-like elements are in `video-codes`, codes 6-8.
 
-## 6. Mistakes he warns about
-
-- Letting Claude start a long render without first approving the script and plan.
-- Hard, ugly cuts between shots when a smooth camera move or a match cut would keep the video flowing.
-- Videos made only of typography and flat elements, with no depth (fix: cinematic clips, 3D-like elements, a cinematic finish).
-- A vague prompt with no message, goal or audience.
+**Mistakes he warns about:**
+- Letting Claude start an hour of building before the script is checked ("in the end I find it could have been solved in a minute").
+- Shots that change with a hard, ugly cut ("בצורה חדה ומגעילה") when a continuous camera move or a match cut would keep the flow.
+- Videos made only of typography and flat elements, with no depth.
+- A prompt with no message, goal or audience.
 - Not saving lessons, so every video starts from zero.
 
-## 7. What makes the result professional (his view)
+**What makes the result professional, in his view:** the right type for the goal; a full brief; a few chosen magic phrases, not all at once; smooth flow (continuous camera, match cuts, beat sync); depth (cinematic finish, 3D-like elements, real or generated footage); a fluent, professional voiceover where needed; the person's own brand kit; and a skill that gets better after every video.
 
-- The right type for the goal, and a brief with message, goal and audience.
-- A few chosen magic phrases, not all of them at once.
-- Smooth flow: continuous camera, match cuts, motion synced to the beat.
-- Depth: cinematic finish, 3D-like elements, real or generated footage, not only flat text.
-- Professional voice-over and fitting music where needed.
-- The person's own brand kit (logo, colours, design language) in the project folder.
-- A skill that improves after every video.
-
-## 8. The workflow Claude follows for every edit (his method + this repo's rules)
-
-1. Read this skill, then `ilay-video-editor` and `look-ilay-meat.md`.
-2. Watch the footage first (frames from every shot, as in `ilay-video-editor` step 1).
-3. Write the brief in his order: type, message / goal / audience, magic phrases, voice/music.
-4. **Always include at least one small animation** (Bar's standing rule): a hand-drawn doodle, a kinetic title or a motion-graphics touch. Pick it from the magic phrases (usually #1 טיפוגרפיה קינטית or a small #2/`video-codes` #4 doodle).
-5. Write the script / plan (`edits/<name>/plan.json` + a short Hebrew script) and show it for approval **before** the long render, unless Bar already said to go all the way.
-6. Build with the right route, then do the full quality pass ("לך עד הסוף"): frames from every title, no text over faces or food, Hebrew right to left, audio at -16 LUFS.
-7. After Bar's feedback, save the lesson into the skills (tip 2).
-8. Publishing outside (Instagram, TikTok, ads) and paid tools only after Bar's approval.
-
-## Not covered by his guide
-
-He does not give rules on caption timing, hook length, cut pacing or loudness. For those keep following `ilay-video-editor` (hook in the first second, a change every 1.5-3 s, captions that work without sound) and `video-codes`.
+**Not covered by the guide:** caption timing, hook length, cut pacing and loudness. For those, follow `ilay-video-editor` (hook in the first second, a change every 1.5-3 s, captions that work with the sound off, -16 LUFS) and `video-codes`.
